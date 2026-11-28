@@ -42,29 +42,26 @@ def add_new_product():
     line = f.readline()
     product_ids = []
     while line!='':
-        parts = line.strip().split(',')
+        parts= line.strip().split(',')
         product_ids.append(parts[0])
-        line = f.readline()
+        line =f.readline()
     f.close()
 
     f=open('suppliers.txt','r')
-    line = f.readline()
-    supplier_ids = []
+    line =f.readline()
+    supplier_ids=[]
     while line!='':
         parts = line.strip().split(',')
         supplier_ids.append(parts[0])
         line = f.readline()
     f.close()
-
     cancelled = False
-
     new_product_id=input('Enter Product ID:')
     while new_product_id in product_ids and new_product_id != '':
         print(f"Error: Product ID '{new_product_id}' already exists. Please enter a unique ID.")
         new_product_id=input('Enter Product ID:')
     if new_product_id == '':
         cancelled = True
-
     if not cancelled:
         new_product_name=input('Enter Product Name:')
         if new_product_name == '':
@@ -105,6 +102,96 @@ def add_new_product():
         f.write(f'{new_product_id},{new_product_name},{new_price:.2f},{new_stock_quantity},{new_supplier_id}\n')
         f.close()
         print('Product added successfully.')
+def record_sale():
+    print('--- Record a Sale ---')
+    cancelled = False
+
+    #product id
+    product_id= input('Enter Product ID: ')
+    found = False
+    while found==False and product_id!='':
+        f=open('products.txt','r')
+        line = f.readline()
+        while line !='':
+            parts = line.strip().split(',')
+            if parts[0] == product_id:
+                found = True
+                price = float(parts[2])
+                stock = int(parts[3])
+            line = f.readline()
+        f.close()
+        if found == False:
+            print(f'Error Product ID "{product_id}" not found. Please enter a valid product ID')
+            product_id = input('Enter Product ID:')
+    if product_id=='':
+        cancelled=True
+#date
+    if cancelled==False:
+         sale_date = input('Enter date(e.g., 2026-03-15):')
+         if sale_date =='':
+              cancelled = True
+
+    #the quantity
+    if cancelled==False:
+        quantity = input('Enter quantity sold:')
+        valid=False
+        while valid ==False and quantity!='':
+            if quantity.isdigit()==False or int(quantity)<=0:
+                print('Error, Quantity must be greater than 0')
+                quantity = input('Enter quantity sold:')
+            elif int(quantity)>stock: 
+                print(f'Error. Insufficient stock. Only {stock} units avalable')
+                quantity=input('Enter quantity sold:')
+            else:
+                valid=True
+        if quantity=='':
+            cancelled=True
+
+        else:
+            quantity =int(quantity)
+#save
+    if cancelled:
+        print('Opperation cancelled')
+    else:
+        max_num=0
+        f=open('sales.txt','r')
+        line= f.readline()
+        while line!='':
+            parts=line.strip().split(',')
+            num= int(parts[0][1:])
+            if num>max_num:
+                max_num=num
+            line=f.readline()
+        f.close()
+        new_num = max_num+1
+        if new_num<10:
+            new_sale_id='S00'+str(new_num)
+        elif new_num<100:
+            new_sale_id='S0' +str(new_num)
+        else:
+            new_sale_id='S' + str(new_num)
+        total_price=quantity*price 
+        remaining=stock- quantity
+        #add sale
+        f=open('sales.txt','a')
+        f.write(f'{new_sale_id},{product_id},{sale_date},{quantity},{total_price:.2f}\n')
+        f.close()
+        #update stock
+        new_content=''
+        f=open('products.txt','r')
+        line =f.readline()
+        while line !='':
+            parts=line.strip().split(',')
+            if parts[0] == product_id:
+                parts[3]=str(remaining)
+            new_content= new_content + ','.join(parts)+'\n'
+            line=f.readline()
+        f.close()
+        f=open('products.txt','w')
+        f.write(new_content)
+        f.close()
+        print(f'Sales recorded successfully. Sale ID:{new_sale_id}, Total Price:${total_price:.2f}')
+        print(f'Stock updated:{remaining}unit(s) remaining')
 
 
 def delete_discontinued_product():
