@@ -36,18 +36,17 @@ Enter your choice (1-10):'''
         choice = int(input('Enter the Choice:'))
     save_and_exit()
 
-
 def add_new_product():
     f=open('products.txt','r')
     line = f.readline()
-    product_ids = []
+    product_ids =[]
     while line!='':
         parts= line.strip().split(',')
         product_ids.append(parts[0])
         line =f.readline()
     f.close()
 
-    f=open('suppliers.txt','r')
+    f=open('suppliers.txt','r') 
     line =f.readline()
     supplier_ids=[]
     while line!='':
@@ -55,54 +54,57 @@ def add_new_product():
         supplier_ids.append(parts[0])
         line = f.readline()
     f.close()
-    cancelled = False
+    cancelled=False
     new_product_id=input('Enter Product ID:')
-    while new_product_id in product_ids and new_product_id != '':
+    while new_product_id in product_ids and new_product_id!='':
         print(f"Error: Product ID '{new_product_id}' already exists. Please enter a unique ID.")
         new_product_id=input('Enter Product ID:')
-    if new_product_id == '':
+    if new_product_id =='':
         cancelled = True
+        
     if not cancelled:
-        new_product_name=input('Enter Product Name:')
-        if new_product_name == '':
-            cancelled = True
-
+        new_product_name=input('Enter Product Name:') 
+        if new_product_name== '':
+            cancelled = True 
     if not cancelled:
         new_price=input('Enter Price:')
         while new_price != '' and float(new_price) <= 0:
             print('Error: Price must be greater than 0.')
             new_price=input('Enter Price:')
-        if new_price == '':
-            cancelled = True
+        if new_price =='':
+            cancelled =True 
         else:
-            new_price = float(new_price)
-
+            new_price=float(new_price)
     if not cancelled:
         new_stock_quantity=input('Enter Stock Quantity:')
-        while new_stock_quantity != '' and int(new_stock_quantity) < 0:
+        
+        while new_stock_quantity!= '' and int(new_stock_quantity) < 0:
             print('Error: Stock quantity must be 0 or more.')
             new_stock_quantity=input('Enter Stock Quantity:')
-        if new_stock_quantity == '':
-            cancelled = True
+        if new_stock_quantity =='':
+            cancelled= True
+            
         else:
             new_stock_quantity = int(new_stock_quantity)
 
     if not cancelled:
+        
         new_supplier_id=input('Enter Supplier ID:')
         while new_supplier_id not in supplier_ids and new_supplier_id != '':
-            print(f"Error: Supplier ID '{new_supplier_id}' not found. Please enter a valid supplier ID.")
+            print(f"Error: Supplier ID '{new_supplier_id}' is not found. Please enter a valid supplier ID.")
             new_supplier_id=input('Enter Supplier ID:')
-        if new_supplier_id == '':
+        if new_supplier_id=='':
             cancelled = True
-
-    if cancelled:
+    if cancelled: 
         print('Operation cancelled.')
+        
     else:
         f=open('products.txt','a')
         f.write(f'{new_product_id},{new_product_name},{new_price:.2f},{new_stock_quantity},{new_supplier_id}\n')
         f.close()
-        print('Product added successfully.')
-def record_sale():
+        print('Product added successfully.') 
+        
+def record_sale(): 
     print('--- Record a Sale ---')
     cancelled = False
 
@@ -166,12 +168,12 @@ def record_sale():
         new_num = max_num+1
         if new_num<10:
             new_sale_id='S00'+str(new_num)
-        elif new_num<100:
+        elif new_num<100: 
             new_sale_id='S0' +str(new_num)
         else:
             new_sale_id='S' + str(new_num)
         total_price=quantity*price 
-        remaining=stock- quantity
+        remaining=stock- quantity 
         #add sale
         f=open('sales.txt','a')
         f.write(f'{new_sale_id},{product_id},{sale_date},{quantity},{total_price:.2f}\n')
@@ -187,7 +189,7 @@ def record_sale():
             new_content= new_content + ','.join(parts)+'\n'
             line=f.readline()
         f.close()
-        f=open('products.txt','w')
+        f=open('products.txt','w') 
         f.write(new_content)
         f.close()
         print(f'Sales recorded successfully. Sale ID:{new_sale_id}, Total Price:${total_price:.2f}')
