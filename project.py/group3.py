@@ -14,7 +14,7 @@ Enter your choice (1-10):'''
     print(menu_text)
     choice=int(input('Enter the Choice:'))
     while choice !=10:
-        if choice == 1:
+        if choice == 1: 
             add_new_product()
         elif choice==2:
             record_sale()
@@ -46,32 +46,32 @@ def add_new_product():
         line =f.readline()
     f.close()
 
-    f=open('suppliers.txt','r') 
-    line =f.readline()
+    f= open('suppliers.txt','r') 
+    line=f.readline() 
     supplier_ids=[]
     while line!='':
         parts = line.strip().split(',')
         supplier_ids.append(parts[0])
-        line = f.readline()
+        line= f.readline()
     f.close()
     cancelled=False
     new_product_id=input('Enter Product ID:')
     while new_product_id in product_ids and new_product_id!='':
-        print(f"Error: Product ID '{new_product_id}' already exists. Please enter a unique ID.")
-        new_product_id=input('Enter Product ID:')
+        print(f"Error: Product ID  '{new_product_id}' already exists. Please enter a unique ID.")
+        new_product_id=input('Enter Product ID:') 
     if new_product_id =='':
-        cancelled = True
+        cancelled=True
         
     if not cancelled:
         new_product_name=input('Enter Product Name:') 
         if new_product_name== '':
-            cancelled = True 
+            cancelled=True 
     if not cancelled:
         new_price=input('Enter Price:')
-        while new_price != '' and float(new_price) <= 0:
+        while new_price != '' and (float(new_price)<= 0):
             print('Error: Price must be greater than 0.')
             new_price=input('Enter Price:')
-        if new_price =='':
+        if new_price =='': 
             cancelled =True 
         else:
             new_price=float(new_price)
@@ -85,7 +85,7 @@ def add_new_product():
             cancelled= True
             
         else:
-            new_stock_quantity = int(new_stock_quantity)
+            new_stock_quantity=int(new_stock_quantity)
 
     if not cancelled:
         
@@ -93,8 +93,8 @@ def add_new_product():
         while new_supplier_id not in supplier_ids and new_supplier_id != '':
             print(f"Error: Supplier ID '{new_supplier_id}' is not found. Please enter a valid supplier ID.")
             new_supplier_id=input('Enter Supplier ID:')
-        if new_supplier_id=='':
-            cancelled = True
+        if new_supplier_id=='': 
+            cancelled=True
     if cancelled: 
         print('Operation cancelled.')
         
@@ -106,7 +106,7 @@ def add_new_product():
         
 def record_sale(): 
     print('--- Record a Sale ---')
-    cancelled = False
+    cancelled= False
 
     #product id
     product_id= input('Enter Product ID: ')
@@ -152,7 +152,7 @@ def record_sale():
         else:
             quantity =int(quantity)
 #save
-    if cancelled:
+    if cancelled: 
         print('Opperation cancelled')
     else:
         max_num=0
@@ -166,12 +166,8 @@ def record_sale():
             line=f.readline()
         f.close()
         new_num = max_num+1
-        if new_num<10:
-            new_sale_id='S00'+str(new_num)
-        elif new_num<100: 
-            new_sale_id='S0' +str(new_num)
-        else:
-            new_sale_id='S' + str(new_num)
+        new_sale_id=f'S{new_num:03d}'
+
         total_price=quantity*price 
         remaining=stock- quantity 
         #add sale
@@ -184,7 +180,7 @@ def record_sale():
         line =f.readline()
         while line !='':
             parts=line.strip().split(',')
-            if parts[0] == product_id:
+            if parts[0] == product_id: 
                 parts[3]=str(remaining)
             new_content= new_content + ','.join(parts)+'\n'
             line=f.readline()
@@ -193,28 +189,25 @@ def record_sale():
         f.write(new_content)
         f.close()
         print(f'Sales recorded successfully. Sale ID:{new_sale_id}, Total Price:${total_price:.2f}')
-        print(f'Stock updated:{remaining}unit(s) remaining')
+        print(f'Stock updated:{remaining}unit (s) remaining')
 
 
 def delete_discontinued_product():
     print("--- Delete Discontinued Product ---")
-    product_id = input("Enter Product ID to delete: ").strip()
-
+    product_id=input("Enter Product ID to delete: ").strip()
     for index in range(len(products)):
         product = products[index]
-
-        if product[0] == product_id:
+        if product[0]== product_id:
             print(
                 f"Product found: {product[1]} (${product[2]:.2f})"
                 f" - {product[3]} unit(s) in stock"
             )
-
-            confirmation = input(
+            confirmation =input(
                 "Are you sure you want to delete this product "
                 "and all its sales records? (yes/no): "
             ).strip().lower()
 
-            if confirmation != "yes":
+            if confirmation!= "yes":
                 print("Deletion cancelled.")
                 return
 
@@ -236,17 +229,14 @@ def delete_discontinued_product():
 def search_products_by_supplier():
     print("--- Search Products by Supplier ---")
     supplier_id = input("Enter Supplier ID: ").strip()
-
     matching_products = []
     for product in products:
         if product[4] == supplier_id:
             matching_products.append(product)
-
     if len(matching_products) == 0:
         print("No products found for this supplier.")
         return
-
-    supplier_name = ""
+    supplier_name=""
     for supplier in suppliers:
         if supplier[0] == supplier_id:
             supplier_name = supplier[1]
@@ -255,39 +245,33 @@ def search_products_by_supplier():
     print(f"--- Products Supplied by {supplier_id}: {supplier_name} ---")
     print(f"{'Product ID':<12}{'Product Name':<26}{'Price':>7}{'Stock':>8}")
     print("-" * 53)
-
     for product in matching_products:
         print(
             f"{product[0]:<12}{product[1]:<26}"
             f"{product[2]:>7.2f}{product[3]:>8}"
         )
-
     print("-" * 53)
 
 
 def search_low_stock():
     print("--- Search Products Below Stock Threshold ---")
-
     try:
         threshold = int(input("Enter the stock threshold: "))
     except ValueError:
         print("Error: Stock threshold must be a whole number.")
         return
-
-    matching_products = []
+        
+    matching_products= [] 
     for product in products:
-        if product[3] < threshold:
+        if product[3]< threshold:
             matching_products.append(product)
-
     if len(matching_products) == 0:
         print("No products found below that stock threshold.")
         return
-
     print(f"--- Products Below {threshold} Unit(s) in Stock ---")
     print(f"{'Product ID':<12}{'Product Name':<26}{'Stock':>7}")
     print("-" * 45)
-
-    for product in matching_products:
+    for product in matching_products: 
         print(f"{product[0]:<12}{product[1]:<26}{product[3]:>7}")
 
     print("-" * 45)
@@ -297,7 +281,7 @@ def display_sales_report_by_date():
     print("--- Display Sales Report by Date ---")
     report_date = input("Enter the date to search for (e.g., 2026-03-15): ").strip()
 
-    matching_sales = []
+    matching_sales = [] 
     for sale in sales:
         if sale[2] == report_date:
             matching_sales.append(sale)
@@ -305,29 +289,26 @@ def display_sales_report_by_date():
     if len(matching_sales) == 0:
         print("No sales found for that date.")
         return
-
     print(f"--- Sales Report for {report_date} ---")
     print(
         f"{'Sale ID':<10}{'Product ID':<12}{'Product Name':<26}"
         f"{'Qty Sold':>9}{'Total Price':>14}"
     )
     print("-" * 71)
-
-    total_revenue = 0
+    total_revenue=0
     for sale in matching_sales:
-        product_name = ""
+        product_name= ""
         for product in products:
-            if product[0] == sale[1]:
+            if product[0] == sale[1]: 
                 product_name = product[1]
                 break
-
         print(
             f"{sale[0]:<10}{sale[1]:<12}{product_name:<26}"
-            f"{sale[3]:>9}{sale[4]:>14.2f}"
+            f"{sale[3]:>9}{sale[4]:>14.2f}" 
         )
-        total_revenue += sale[4]
+        total_revenue+=sale[4]
 
-    print("-" * 71)
+    print("-" * 71) 
     print(f"Total Revenue for this date: ${total_revenue:,.2f}")
 
 
@@ -337,28 +318,26 @@ def read_data():
     products = []
     sales = []
     suppliers = []
-
     try:
         with open("products.txt", "r") as file:
             for line in file:
                 row = line.strip().split(",")
-                row[2] = float(row[2])
-                row[3] = int(row[3])
+                row[2]= float(row[2]) 
+                row[3]=int(row[3])
                 products.append(row)
 
         with open("sales.txt", "r") as file:
             for line in file:
                 row = line.strip().split(",")
-                row[3] = int(row[3])
+                row[3]= int(row[3])
                 row[4] = float(row[4])
                 sales.append(row)
 
         with open("suppliers.txt", "r") as file:
             for line in file:
                 suppliers.append(line.strip().split(","))
-
     except FileNotFoundError:
-        products = []
+        products= []
         sales = []
         suppliers = []
         print("Some files are missing. Starting with empty data.")
@@ -368,25 +347,25 @@ def calculate_total_revenue_per_product():
     print("--- Calculate Total Revenue per Product ---")
     product_id = input("Enter Product ID: ").strip()
 
-    product_name = ""
+    product_name =""
     for product in products:
-        if product[0] == product_id:
-            product_name = product[1]
+        if product[0]==product_id:
+            product_name=product[1]
             break
 
-    if product_name == "":
+    if product_name== "":
         print(f"Error: Product ID '{product_id}' not found.")
         return
 
-    total_units = 0
-    total_revenue = 0
+    total_units=0
+    total_revenue  = 0
 
     for sale in sales:
         if sale[1] == product_id:
             total_units += sale[3]
             total_revenue += sale[4]
 
-    if total_units == 0:
+    if total_units== 0:
         print("No sales found for this product. Total Revenue: $0.00")
         return
 
@@ -397,39 +376,36 @@ def calculate_total_revenue_per_product():
     print(f"Total Revenue: ${total_revenue:.2f}")
     print("-" * 39)
 
-
 def display_top_selling_product():
     print("--- Display Top-Selling Products ---")
-
-    if len(sales) == 0:
+    if len(sales) ==0:
         print("No sales data available.")
         return
 
-    top_products = []
-
+    top_products= []
     for product in products:
         total_units = 0
         total_revenue = 0
 
         for sale in sales:
-            if sale[1] == product[0]:
-                total_units += sale[3]
-                total_revenue += sale[4]
-
-        if total_units > 0:
+            if sale[1] ==product[0]:
+                total_units+= sale[3]
+                total_revenue+= sale[4]
+        if total_units >0:
             top_products.append([product[0], product[1],
                                  total_units, total_revenue])
 
-    for i in range(len(top_products)):
+    for i in range(len(top_products)): 
         for j in range(i + 1, len(top_products)):
-            if top_products[j][2] > top_products[i][2]:
+            
+            if top_products[j][2] >top_products[i][2]:
                 top_products[i], top_products[j] = top_products[j], top_products[i]
 
-            elif top_products[j][2] == top_products[i][2]:
-                if top_products[j][0] < top_products[i][0]:
+            elif top_products[j][2]== top_products[i][2]:
+                if top_products[j][0]< top_products[i][0]:
                     top_products[i], top_products[j] = top_products[j], top_products[i]
 
-    for i in range(min(3, len(top_products))):
+    for i in range(min(3, len(top_products))
         product = top_products[i]
         print(f"{i+1}. {product[1]} - {product[2]} unit(s) sold - ${product[3]:.2f} revenue")
 
@@ -441,15 +417,12 @@ def save_and_exit():
         with open("products.txt", "w") as file:
             for product in products:
                 file.write(f"{product[0]},{product[1]},{product[2]:.2f},{product[3]},{product[4]}\n")
-
         with open("sales.txt", "w") as file:
             for sale in sales:
                 file.write(f"{sale[0]},{sale[1]},{sale[2]},{sale[3]},{sale[4]:.2f}\n")
-
-        with open("suppliers.txt", "w") as file:
+        with open("suppliers.txt", "w") as file: 
             for supplier in suppliers:
                 file.write(f"{supplier[0]},{supplier[1]},{supplier[2]}\n")
-
         print("Data saved successfully. Exiting program.")
 
     except IOError:
