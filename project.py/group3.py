@@ -17,7 +17,7 @@ Enter your choice (1-10):'''
         if choice == 1:
             add_new_product()
         elif choice==2:
-            print('ok')
+            record_sale()
         elif choice==3:
             restock_product()
         elif choice==4:
@@ -104,6 +104,7 @@ def add_new_product():
         f.write(f'{new_product_id},{new_product_name},{new_price:.2f},{new_stock_quantity},{new_supplier_id}\n')
         f.close()
         print('Product added successfully.')
+
 
 def delete_discontinued_product():
     print("--- Delete Discontinued Product ---")
