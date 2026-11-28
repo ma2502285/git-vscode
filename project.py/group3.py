@@ -1,5 +1,5 @@
 def menu():
-    menu = '''--- Retail Inventory and Sales System ---
+    menu_text = '''--- Retail Inventory and Sales System ---
 1. Add New Product
 2. Record a Sale
 3. Restock Product
@@ -11,17 +11,17 @@ def menu():
 9. Display Top-Selling Products
 10. Save and Exit
 Enter your choice (1-10):'''
-    print(menu)
+    print(menu_text)
     choice=int(input('Enter the Choice:'))
-    while choice <11:
+    while choice !=10:
         if choice == 1:
             add_new_product()
         elif choice==2:
-            record_sale()
+            print('ok')
         elif choice==3:
             restock_product()
         elif choice==4:
-            delete_discontinued_product()
+            delete_discounted_producr()
         elif choice==5:
             search_products_by_supplier()
         elif choice==6:
@@ -32,41 +32,78 @@ Enter your choice (1-10):'''
             calculate_total_revenue_per_product()
         elif choice==9:
             display_top_selling_product()
-        elif choice==10:
-            save_and_exit()
-        
+        print(menu_text)
         choice = int(input('Enter the Choice:'))
 
 
 def add_new_product():
-    extra_product_id=input('Enter Product ID:')
     f=open('products.txt','r')
-    product_ID=f.readline()
-    while product_ID!='':
-        name=f.readline()
-        price=f.readline()
-        stock_quantity=f.readline()
-        supplier_id=f.readline()
-        product_ID=f.readline()
-        if extra_product_id==product_ID:
-            print(f'Product ID already exists {extra_product_id}. Please enter a unique ID.')
-            extra_product_id=input('Enter Product ID:')
-            extra_product_name=input('Enter Product Name:')
-        extra_price=int(input('Price:'))
-        if extra_price<0:
-            print('Error: Price must be greater than 0.')
-            extra_price=int(input('Enter Price:'))
-        extra_stock_quantity=int(input('Enter Stock Quantity:'))
-        if extra_stock_quantity<0:
-                print('Error: Stock Quantity must be 0 or more.')
-                extra_stock_quantity=int(input('Enter Stock Quantity:'))
-        extra_supplier_id=input('Enter Supplier ID:')
-        if extra_supplier_id != supplier_id:
-            print(f'Error: Supplier ID"{extra_supplier_id}" not found. Please enter a valid supplier ID.')
-            extra_supplier_id=input('Enter Supplier ID:')
-        print('Product added successfully.')
+    line = f.readline()
+    product_ids = []
+    while line!='':
+        parts = line.strip().split(',')
+        product_ids.append(parts[0])
+        line = f.readline()
     f.close()
 
+    f=open('suppliers.txt','r')
+    line = f.readline()
+    supplier_ids = []
+    while line!='':
+        parts = line.strip().split(',')
+        supplier_ids.append(parts[0])
+        line = f.readline()
+    f.close()
+
+    cancelled = False
+
+    new_product_id=input('Enter Product ID:')
+    while new_product_id in product_ids and new_product_id != '':
+        print(f"Error: Product ID '{new_product_id}' already exists. Please enter a unique ID.")
+        new_product_id=input('Enter Product ID:')
+    if new_product_id == '':
+        cancelled = True
+
+    if not cancelled:
+        new_product_name=input('Enter Product Name:')
+        if new_product_name == '':
+            cancelled = True
+
+    if not cancelled:
+        new_price=input('Enter Price:')
+        while new_price != '' and float(new_price) <= 0:
+            print('Error: Price must be greater than 0.')
+            new_price=input('Enter Price:')
+        if new_price == '':
+            cancelled = True
+        else:
+            new_price = float(new_price)
+
+    if not cancelled:
+        new_stock_quantity=input('Enter Stock Quantity:')
+        while new_stock_quantity != '' and int(new_stock_quantity) < 0:
+            print('Error: Stock quantity must be 0 or more.')
+            new_stock_quantity=input('Enter Stock Quantity:')
+        if new_stock_quantity == '':
+            cancelled = True
+        else:
+            new_stock_quantity = int(new_stock_quantity)
+
+    if not cancelled:
+        new_supplier_id=input('Enter Supplier ID:')
+        while new_supplier_id not in supplier_ids and new_supplier_id != '':
+            print(f"Error: Supplier ID '{new_supplier_id}' not found. Please enter a valid supplier ID.")
+            new_supplier_id=input('Enter Supplier ID:')
+        if new_supplier_id == '':
+            cancelled = True
+
+    if cancelled:
+        print('Operation cancelled.')
+    else:
+        f=open('products.txt','a')
+        f.write(f'{new_product_id},{new_product_name},{new_price:.2f},{new_stock_quantity},{new_supplier_id}\n')
+        f.close()
+        print('Product added successfully.')
 
 def delete_discontinued_product():
     print("--- Delete Discontinued Product ---")
