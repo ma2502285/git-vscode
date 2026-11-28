@@ -34,6 +34,7 @@ Enter your choice (1-10):'''
             display_top_selling_product()
         print(menu_text)
         choice = int(input('Enter the Choice:'))
+    save_and_exit()
 
 
 def add_new_product():
@@ -272,7 +273,96 @@ def read_data():
         sales = []
         suppliers = []
         print("Some files are missing. Starting with empty data.")
+def calculate_total_revenue_per_product():
+    print("--- Calculate Total Revenue per Product ---")
+    product_id = input("Enter Product ID: ").strip()
 
+    product_name = ""
+    for product in products:
+        if product[0] == product_id:
+            product_name = product[1]
+            break
+
+    if product_name == "":
+        print(f"Error: Product ID '{product_id}' not found.")
+        return
+
+    total_units = 0
+    total_revenue = 0
+
+    for sale in sales:
+        if sale[1] == product_id:
+            total_units += sale[3]
+            total_revenue += sale[4]
+
+    if total_units == 0:
+        print("No sales found for this product. Total Revenue: $0.00")
+        return
+
+    print("-" * 39)
+    print("Revenue Report")
+    print(f"Product: {product_name}")
+    print(f"Total Units Sold: {total_units}")
+    print(f"Total Revenue: ${total_revenue:.2f}")
+    print("-" * 39)
+
+
+def display_top_selling_product():
+    print("--- Display Top-Selling Products ---")
+
+    if len(sales) == 0:
+        print("No sales data available.")
+        return
+
+    top_products = []
+
+    for product in products:
+        total_units = 0
+        total_revenue = 0
+
+        for sale in sales:
+            if sale[1] == product[0]:
+                total_units += sale[3]
+                total_revenue += sale[4]
+
+        if total_units > 0:
+            top_products.append([product[0], product[1],
+                                 total_units, total_revenue])
+
+    for i in range(len(top_products)):
+        for j in range(i + 1, len(top_products)):
+            if top_products[j][2] > top_products[i][2]:
+                top_products[i], top_products[j] = top_products[j], top_products[i]
+
+            elif top_products[j][2] == top_products[i][2]:
+                if top_products[j][0] < top_products[i][0]:
+                    top_products[i], top_products[j] = top_products[j], top_products[i]
+
+    for i in range(min(3, len(top_products))):
+        product = top_products[i]
+        print(f"{i+1}. {product[1]} - {product[2]} unit(s) sold - ${product[3]:.2f} revenue")
+
+
+def save_and_exit():
+    print("Saving all data to files...")
+
+    try:
+        with open("products.txt", "w") as file:
+            for product in products:
+                file.write(f"{product[0]},{product[1]},{product[2]:.2f},{product[3]},{product[4]}\n")
+
+        with open("sales.txt", "w") as file:
+            for sale in sales:
+                file.write(f"{sale[0]},{sale[1]},{sale[2]},{sale[3]},{sale[4]:.2f}\n")
+
+        with open("suppliers.txt", "w") as file:
+            for supplier in suppliers:
+                file.write(f"{supplier[0]},{supplier[1]},{supplier[2]}\n")
+
+        print("Data saved successfully. Exiting program.")
+
+    except IOError:
+        print("Error: Unable to save data.")
 
 read_data()
 menu()
