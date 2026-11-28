@@ -21,7 +21,7 @@ Enter your choice (1-10):'''
         elif choice==3:
             restock_product()
         elif choice==4:
-            delete_discounted_producr()
+            delete_discounted_product()
         elif choice==5:
             search_products_by_supplier()
         elif choice==6:
