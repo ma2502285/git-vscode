@@ -165,6 +165,44 @@ def search_low_stock():
     print("-" * 45)
 
 
+def display_sales_report_by_date():
+    print("--- Display Sales Report by Date ---")
+    report_date = input("Enter the date to search for (e.g., 2026-03-15): ").strip()
+
+    matching_sales = []
+    for sale in sales:
+        if sale[2] == report_date:
+            matching_sales.append(sale)
+
+    if len(matching_sales) == 0:
+        print("No sales found for that date.")
+        return
+
+    print(f"--- Sales Report for {report_date} ---")
+    print(
+        f"{'Sale ID':<10}{'Product ID':<12}{'Product Name':<26}"
+        f"{'Qty Sold':>9}{'Total Price':>14}"
+    )
+    print("-" * 71)
+
+    total_revenue = 0
+    for sale in matching_sales:
+        product_name = ""
+        for product in products:
+            if product[0] == sale[1]:
+                product_name = product[1]
+                break
+
+        print(
+            f"{sale[0]:<10}{sale[1]:<12}{product_name:<26}"
+            f"{sale[3]:>9}{sale[4]:>14.2f}"
+        )
+        total_revenue += sale[4]
+
+    print("-" * 71)
+    print(f"Total Revenue for this date: ${total_revenue:,.2f}")
+
+
 def read_data():
     global products, sales, suppliers
 
