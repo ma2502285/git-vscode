@@ -273,6 +273,8 @@ def read_data():
         sales = []
         suppliers = []
         print("Some files are missing. Starting with empty data.")
+
+
 def calculate_total_revenue_per_product():
     print("--- Calculate Total Revenue per Product ---")
     product_id = input("Enter Product ID: ").strip()
