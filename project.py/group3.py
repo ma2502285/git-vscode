@@ -293,7 +293,7 @@ def search_products_by_supplier():
     if len(matching_products) == 0:
         print("No products found for this supplier.")
         return
-    supplier_name=""
+    supplier_name="" 
     for supplier in suppliers:
         if supplier[0] == supplier_id:
             supplier_name = supplier[1]
@@ -322,7 +322,7 @@ def search_low_stock():
     for product in products:
         if product[3]< threshold:
             matching_products.append(product)
-    if len(matching_products) == 0:
+    if len(matching_products)== 0:
         print("No products found below that stock threshold.")
         return
     print(f"--- Products Below {threshold} Unit(s) in Stock ---")
@@ -336,11 +336,11 @@ def search_low_stock():
 
 def display_sales_report_by_date():
     print("--- Display Sales Report by Date ---")
-    report_date = input("Enter the date to search for (e.g., 2026-03-15): ").strip()
+    report_date=input("Enter the date to search for (e.g., 2026-03-15): ").strip()
 
     matching_sales = [] 
     for sale in sales:
-        if sale[2] == report_date:
+        if sale[2] ==report_date:
             matching_sales.append(sale)
 
     if len(matching_sales) == 0:
@@ -356,7 +356,7 @@ def display_sales_report_by_date():
     for sale in matching_sales:
         product_name= ""
         for product in products:
-            if product[0] == sale[1]: 
+            if product[0]==sale[1]: 
                 product_name = product[1]
                 break
         print(
@@ -402,7 +402,7 @@ def read_data():
 
 def calculate_total_revenue_per_product():
     print("--- Calculate Total Revenue per Product ---")
-    product_id = input("Enter Product ID: ").strip()
+    product_id = input("Enter Product ID: ").strip() 
 
     product_name =""
     for product in products:
@@ -410,7 +410,7 @@ def calculate_total_revenue_per_product():
             product_name=product[1]
             break
 
-    if product_name== "":
+    if product_name== "": 
         print(f"Error: Product ID '{product_id}' not found.")
         return
 
