@@ -35,7 +35,7 @@ Enter your choice (1-10):'''
         elif choice==10:
             save_and_exit()
         
-            choice = int(input('Enter the Choice:'))
+        choice = int(input('Enter the Choice:'))
 
 
 def add_new_product():
@@ -135,6 +135,34 @@ def search_products_by_supplier():
         )
 
     print("-" * 53)
+
+
+def search_low_stock():
+    print("--- Search Products Below Stock Threshold ---")
+
+    try:
+        threshold = int(input("Enter the stock threshold: "))
+    except ValueError:
+        print("Error: Stock threshold must be a whole number.")
+        return
+
+    matching_products = []
+    for product in products:
+        if product[3] < threshold:
+            matching_products.append(product)
+
+    if len(matching_products) == 0:
+        print("No products found below that stock threshold.")
+        return
+
+    print(f"--- Products Below {threshold} Unit(s) in Stock ---")
+    print(f"{'Product ID':<12}{'Product Name':<26}{'Stock':>7}")
+    print("-" * 45)
+
+    for product in matching_products:
+        print(f"{product[0]:<12}{product[1]:<26}{product[3]:>7}")
+
+    print("-" * 45)
 
 
 def read_data():
