@@ -21,7 +21,7 @@ Enter your choice (1-10):'''
         elif choice==3:
             restock_product()
         elif choice==4:
-            delete_discounted_producr()
+            delete_discontinued_product()
         elif choice==5:
             search_products_by_supplier()
         elif choice==6:
@@ -66,3 +66,40 @@ def add_new_product():
             extra_supplier_id=input('Enter Supplier ID:')
         print('Product added successfully.')
     f.close()
+
+
+def delete_discontinued_product():
+    print("--- Delete Discontinued Product ---")
+    product_id = input("Enter Product ID to delete: ").strip()
+
+    for index in range(len(products)):
+        product = products[index]
+
+        if product[0] == product_id:
+            print(
+                f"Product found: {product[1]} (${product[2]:.2f})"
+                f" - {product[3]} unit(s) in stock"
+            )
+
+            confirmation = input(
+                "Are you sure you want to delete this product "
+                "and all its sales records? (yes/no): "
+            ).strip().lower()
+
+            if confirmation != "yes":
+                print("Deletion cancelled.")
+                return
+
+            del products[index]
+
+            for sale_index in range(len(sales) - 1, -1, -1):
+                if sales[sale_index][1] == product_id:
+                    del sales[sale_index]
+
+            print(
+                f"Product {product_id} and all associated sales "
+                "records have been deleted."
+            )
+            return
+
+    print(f"Error: Product ID '{product_id}' not found.")
