@@ -105,6 +105,38 @@ def delete_discontinued_product():
     print(f"Error: Product ID '{product_id}' not found.")
 
 
+def search_products_by_supplier():
+    print("--- Search Products by Supplier ---")
+    supplier_id = input("Enter Supplier ID: ").strip()
+
+    matching_products = []
+    for product in products:
+        if product[4] == supplier_id:
+            matching_products.append(product)
+
+    if len(matching_products) == 0:
+        print("No products found for this supplier.")
+        return
+
+    supplier_name = ""
+    for supplier in suppliers:
+        if supplier[0] == supplier_id:
+            supplier_name = supplier[1]
+            break
+
+    print(f"--- Products Supplied by {supplier_id}: {supplier_name} ---")
+    print(f"{'Product ID':<12}{'Product Name':<26}{'Price':>7}{'Stock':>8}")
+    print("-" * 53)
+
+    for product in matching_products:
+        print(
+            f"{product[0]:<12}{product[1]:<26}"
+            f"{product[2]:>7.2f}{product[3]:>8}"
+        )
+
+    print("-" * 53)
+
+
 def read_data():
     global products, sales, suppliers
 
