@@ -103,3 +103,40 @@ def delete_discontinued_product():
             return
 
     print(f"Error: Product ID '{product_id}' not found.")
+
+
+def read_data():
+    global products, sales, suppliers
+
+    products = []
+    sales = []
+    suppliers = []
+
+    try:
+        with open("products.txt", "r") as file:
+            for line in file:
+                row = line.strip().split(",")
+                row[2] = float(row[2])
+                row[3] = int(row[3])
+                products.append(row)
+
+        with open("sales.txt", "r") as file:
+            for line in file:
+                row = line.strip().split(",")
+                row[3] = int(row[3])
+                row[4] = float(row[4])
+                sales.append(row)
+
+        with open("suppliers.txt", "r") as file:
+            for line in file:
+                suppliers.append(line.strip().split(","))
+
+    except FileNotFoundError:
+        products = []
+        sales = []
+        suppliers = []
+        print("Some files are missing. Starting with empty data.")
+
+
+read_data()
+menu()
