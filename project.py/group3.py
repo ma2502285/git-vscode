@@ -191,6 +191,63 @@ def record_sale():
         print(f'Sales recorded successfully. Sale ID:{new_sale_id}, Total Price:${total_price:.2f}')
         print(f'Stock updated:{remaining}unit (s) remaining')
 
+def restock_product():
+    print('--- Restock Product---')
+    product_id = input('Enter product ID to Restock:')
+    cancelled=False
+    found=False
+    stock=0  
+    while found ==False and product_id!='':
+        f=open('products.txt','r')
+        line=f.readline()
+        while line !='':
+            parts=line.strip().split(',')
+            if parts[0]== product_id:
+                found =True
+                stock= int( parts[3])
+            line=f.readline()
+        f.close()
+        #when. its not found
+        if found ==False:
+            print(f'Error: Product ID: "{product_id}" is Not found')
+            product_id=input('Enter product Id to restock:')
+    if product_id=='':
+        cancelled=True
+
+    quantity=''
+    if cancelled==False:
+        quantity=input('Enter quantity to add:')
+        valid =False
+        while (valid ==False) and (quantity!=''):
+            if quantity.isdigit()==False:
+                print('Error, quantity must be greater than 0')
+                quantity=input('Enter quantity to add:')
+            elif int(quantity)<=0:
+                print('Error, quantity must be greater than 0')
+                quantity= input('Enter quantity to add:')
+            else:
+                valid=True 
+
+    if cancelled ==True: 
+        print('Opperation cancelled')
+    else:
+        quantity= int(quantity)
+        new_stock = stock+quantity
+
+        new_content=''
+        f= open('products.txt','r')
+        line=f.readline()
+        while line!='':
+            parts=line.strip().split(',')
+            if parts[0]==product_id:
+                parts[3]= str(new_stock)
+            new_content= new_content+','.join(parts)+'\n'
+            line=f.readline()
+        f.close()
+        f=open('products.txt','w')
+        f.write(new_content)
+        f.close()
+        print(f'Stock updated {product_id} now has {new_stock} units in stock')
 
 def delete_discontinued_product():
     print("--- Delete Discontinued Product ---")
