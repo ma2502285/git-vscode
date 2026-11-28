@@ -32,6 +32,8 @@ Enter your choice (1-10):'''
             calculate_total_revenue_per_product()
         elif choice==9:
             display_top_selling_product()
+        elif choice==10:
+            save_and_exit()
         print(menu_text)
         choice = int(input('Enter the Choice:'))
     save_and_exit()
@@ -368,38 +370,6 @@ def display_sales_report_by_date():
     print("-" * 71) 
     print(f"Total Revenue for this date: ${total_revenue:,.2f}")
 
-
-def read_data():
-    global products, sales, suppliers
-
-    products = []
-    sales = []
-    suppliers = []
-    try:
-        with open("products.txt", "r") as file:
-            for line in file:
-                row = line.strip().split(",")
-                row[2]= float(row[2]) 
-                row[3]=int(row[3])
-                products.append(row)
-
-        with open("sales.txt", "r") as file:
-            for line in file:
-                row = line.strip().split(",")
-                row[3]= int(row[3])
-                row[4] = float(row[4])
-                sales.append(row)
-
-        with open("suppliers.txt", "r") as file:
-            for line in file:
-                suppliers.append(line.strip().split(","))
-    except FileNotFoundError:
-        products= []
-        sales = []
-        suppliers = []
-        print("Some files are missing. Starting with empty data.")
-
-
 def calculate_total_revenue_per_product():
     print("--- Calculate Total Revenue per Product ---")
     product_id = input("Enter Product ID: ").strip() 
@@ -485,5 +455,4 @@ def save_and_exit():
     except IOError:
         print("Error: Unable to save data.")
 
-read_data()
 menu()
