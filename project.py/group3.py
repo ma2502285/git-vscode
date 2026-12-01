@@ -1,3 +1,6 @@
+#Mahra Al-Malki 202502285
+#Noora Al-Kaabi 
+#Shahad Al-Marri 202500978
 def menu():
     menu_text = '''--- Retail Inventory and Sales System ---
 1. Add New Product
@@ -9,10 +12,13 @@ def menu():
 7. Display Sales Report by Date
 8. Calculate Total Revenue per Product
 9. Display Top-Selling Products
-10. Save and Exit
-Enter your choice (1-10):'''
+10. Save and Exit'''
     print(menu_text)
-    choice=int(input('Enter the Choice:'))
+    try:
+        choice= int(input('Enter your choice (1-10): '))
+    except ValueError:
+        choice= 0
+
     while choice !=10:
         if choice == 1: 
             add_new_product()
@@ -34,8 +40,6 @@ Enter your choice (1-10):'''
             display_top_selling_product()
         elif choice==10:
             save_and_exit()
-        print(menu_text)
-        choice = int(input('Enter the Choice:'))
     save_and_exit()
 
 def add_new_product():
@@ -45,7 +49,7 @@ def add_new_product():
     while line!='':
         parts= line.strip().split(',')
         product_ids.append(parts[0])
-        line =f.readline()
+        line =f.readline() 
     f.close()
 
     f= open('suppliers.txt','r') 
@@ -112,15 +116,15 @@ def record_sale():
 
     #product id
     product_id= input('Enter Product ID: ')
-    found = False
-    while found==False and product_id!='':
+    found =False
+    while found==False and product_id!= '':
         f=open('products.txt','r')
         line = f.readline()
         while line !='':
             parts = line.strip().split(',')
-            if parts[0] == product_id:
+            if parts[0]==product_id:
                 found = True
-                price = float(parts[2])
+                price= float(parts[2])
                 stock = int(parts[3])
             line = f.readline()
         f.close()
@@ -432,9 +436,52 @@ def display_top_selling_product():
                 if top_products[j][0]< top_products[i][0]:
                     top_products[i], top_products[j] = top_products[j], top_products[i]
 
-    for i in range(min(3, len(top_products))
+    for i in range(min(3, len(top_products))):
         product = top_products[i]
         print(f"{i+1}. {product[1]} - {product[2]} unit(s) sold - ${product[3]:.2f} revenue")
+
+products=[]
+sales =[]
+suppliers= [] 
+
+def read_data():
+    """Load data from text files into the global 2D lists."""
+    global products, sales, suppliers
+    try:
+        f = open('products.txt', 'r')
+        line = f.readline()
+        while line!= '':
+            text =line.strip()
+            if text != '':
+                parts = text.split(',')
+                products.append([parts[0], parts[1], float(parts[2]), int(parts[3]), parts[4]])
+            line = f.readline()
+        f.close()
+
+        f = open('sales.txt', 'r')
+        line = f.readline()
+        while line!= '':
+            text = line.strip()
+            if text != '': 
+                parts = text.split(',')
+                sales.append([parts[0], parts[1], parts[2], int(parts[3]), float(parts[4])])
+            line = f.readline()
+        f.close()
+
+        f = open('suppliers.txt', 'r')
+        line=f.readline()
+        while line != '':
+            text =line.strip()
+            if text != '':
+                parts = text.split(',')
+                suppliers.append([parts[0], parts[1], parts[2]])
+            line =f.readline()
+        f.close()
+    except FileNotFoundError:
+        products =[]
+        sales = [] 
+        suppliers = []
+        print('Some files are missing. Starting with empty data.')
 
 
 def save_and_exit():
